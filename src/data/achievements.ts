@@ -405,6 +405,83 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
+        "category": "Hacktoberfest 2026 Badges",
+        "items": [
+            {
+                "title": "Hacktoberfest 2026 Challenge Completion Badge",
+                "file": "/Achievements/HacktoberFest_2026/Hacktoberfest_2026_Challenge_Completion_Badge.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Address Update",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-address.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DEV Connect",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-dev-connect.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DEV Launch Weekend",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-dev-launch-weekend.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DEV Relay",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-dev-relay.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DEV Week 1",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-dev-week-1.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DEV Week 2",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-dev-week-2.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DEV Week 3",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-dev-week-3.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DEV Week 4",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-dev-week-4.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 DigitalOcean",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-digitalocean.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Discord",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-discord.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Livestreams",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-livestreams-1.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Milestone Complete",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-milestone-complete.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Milestone Pack",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-milestone-pack.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Sign In",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-signin.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Sticker Book",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-sticker-book.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Survey Post",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-survey-post.webp"
+            },
+            {
+                "title": "Hacktoberfest 2026 Survey Pre",
+                "file": "/Achievements/HacktoberFest_2026/hacktoberfest-2026-survey-pre.webp"
+            }
+        ]
+    },
+    {
         "category": "AWS Badges",
         "items": [
             {
@@ -658,6 +735,10 @@ export const achievementsData: AchievementCategory[] = [
             {
                 "title": "MongoDB Schema Design Patterns and Anti Patterns Skill",
                 "file": "/Achievements/gfg/Certificates/MongoDB_Schema_Design_Patterns_and_Anti-patterns_Skill_Badge.webp"
+            },
+            {
+                "title": "Fundamentals of Google Cloud Program",
+                "file": "/Achievements/gfg/Certificates/Fundamentals_of_Google_Cloud_program.webp"
             }
         ]
     },
@@ -1139,6 +1220,15 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
+        "category": "TCG CREST",
+        "items": [
+            {
+                "title": "TCG CREST Project Work Certificate - CQuERE",
+                "file": "/Achievements/Internship/TCG_CREST/Babin_TCG_CREST_Certificate.webp"
+            }
+        ]
+    },
+    {
         "category": "Kaggle",
         "items": [
             {
@@ -1229,6 +1319,14 @@ export const achievementsData: AchievementCategory[] = [
             {
                 "title": "October LeetCode",
                 "file": "/Achievements/LeetCode/October_LeetCode.webp"
+            },
+            {
+                "title": "November LeetCode",
+                "file": "/Achievements/LeetCode/November_LeetCode_Badge.gif"
+            },
+            {
+                "title": "November LeetCode",
+                "file": "/Achievements/LeetCode/November_LeetCode.webp"
             },
             {
                 "title": "Quest Architecture",
@@ -1380,6 +1478,10 @@ export const achievementsData: AchievementCategory[] = [
             {
                 "title": "Microsoft Elevate Educator Explorer 2025 2026",
                 "file": "/Achievements/Microsoft/Certificates/Microsoft_Elevate_Educator-Explorer_2025-2026.webp"
+            },
+            {
+                "title": "Introduction to Microsoft Security, Compliance, and Identity",
+                "file": "/Achievements/Microsoft/Certificates/Introduction_to_Microsoft_Security_Compliance_and_Identity.webp"
             }
         ]
     },
@@ -2040,6 +2142,10 @@ export const achievementsData: AchievementCategory[] = [
             {
                 "title": "PRATHAM 2025",
                 "file": "/Achievements/Unstop/PRATHAM_2025.webp"
+            },
+            {
+                "title": "Protex Hack 2 Win",
+                "file": "/Achievements/Unstop/Protex__Hack-2-Win.webp"
             },
             {
                 "title": "Python Basics",
