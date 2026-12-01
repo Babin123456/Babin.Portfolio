@@ -161,92 +161,43 @@ const ScrollFillText: React.FC<ScrollFillTextProps> = ({
       <StudyBackground particleCount={18} showLines={false} />
 
       {/* 2. Compact Centered Animated Text Layer */}
-      <div className="scroll-fill-container relative z-10 my-auto mb-2 sm:mb-4">
-        {/* Base text (muted/unfilled state) */}
-        <span
-          className="scroll-text-base select-none pointer-events-none"
-          aria-hidden="true"
-        >
-          {text}
-        </span>
-        {/* Filled text layer revealed smoothly on scroll */}
-        <span
-          ref={textFillRef}
-          className="scroll-text-fill text-fill-glow select-none pointer-events-none"
-          aria-hidden="true"
-        >
-          {text}
-        </span>
-      </div>
-
-      {/* 3. Luminous Glowing Light Curve - anchored to bottom-0 */}
-      <div className="absolute bottom-0 inset-x-0 w-full pointer-events-none z-0 overflow-hidden leading-none h-16 sm:h-20 lg:h-24">
-        {/* Soft Ambient Light Glow based on theme */}
-        <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[80vw] max-w-4xl h-20 bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgba(29,78,216,0.18)_0%,rgba(2,132,199,0.12)_40%,transparent_75%)] dark:bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgba(137,211,189,0.25)_0%,rgba(34,211,238,0.18)_40%,rgba(59,130,246,0.08)_65%,transparent_80%)] blur-2xl pointer-events-none" />
-
-        {/* Luminous Light Arc SVG */}
-        <svg
-          viewBox="0 0 1440 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute bottom-0 inset-x-0 w-full h-full object-cover"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            {/* Dark mode glowing stroke */}
-            <linearGradient id="lightArcGradDark" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0" />
-              <stop offset="15%" stopColor="#3b82f6" stopOpacity="0.45" />
-              <stop offset="35%" stopColor="#22d3ee" stopOpacity="0.85" />
-              <stop offset="50%" stopColor="#89D3BD" stopOpacity="1" />
-              <stop offset="65%" stopColor="#22d3ee" stopOpacity="0.85" />
-              <stop offset="85%" stopColor="#3b82f6" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
-            </linearGradient>
-
-            {/* Light mode glowing stroke */}
-            <linearGradient id="lightArcGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0" />
-              <stop offset="15%" stopColor="#1d4ed8" stopOpacity="0.35" />
-              <stop offset="35%" stopColor="#2563eb" stopOpacity="0.85" />
-              <stop offset="50%" stopColor="#0284c7" stopOpacity="1" />
-              <stop offset="65%" stopColor="#0d9488" stopOpacity="0.85" />
-              <stop offset="85%" stopColor="#1d4ed8" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0" />
-            </linearGradient>
-
-            {/* Glow blur filter */}
-            <filter id="arcGlowFilter" x="-10%" y="-50%" width="120%" height="200%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {/* Soft ambient under-fill */}
-          <path
-            d="M 0,120 C 380,120 520,38 720,38 C 920,38 1060,120 1440,120 Z"
-            className="fill-blue-500/[0.03] dark:fill-[#89D3BD]/[0.04]"
-          />
-
-          {/* Primary glowing light curve */}
-          <path
-            d="M 0,120 C 380,120 520,38 720,38 C 920,38 1060,120 1440,120"
-            className="stroke-[url(#lightArcGradLight)] dark:stroke-[url(#lightArcGradDark)]"
-            strokeWidth="2.5"
-            filter="url(#arcGlowFilter)"
-          />
-
-          {/* Core bright filament beam */}
-          <path
-            d="M 160,110 C 440,110 550,38 720,38 C 890,38 1000,110 1280,110"
-            className="stroke-blue-600/30 dark:stroke-[#89D3BD]/70"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-          />
-        </svg>
+      <div className="relative z-10 my-auto mb-2 sm:mb-4 flex items-center justify-center w-full px-4">
+        <div className="relative inline-block">
+          {/* Base text (muted/unfilled state) */}
+          <span
+            style={{
+              fontFamily:
+                "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            }}
+            className="block font-extrabold tracking-[-0.04em] leading-[0.9] text-[clamp(4.5rem,15vw,13.5rem)] whitespace-nowrap pointer-events-none text-slate-900/10 dark:text-sky-100/10 [mask-image:linear-gradient(to_bottom,black_30%,transparent_92%)] [-webkit-mask-image:linear-gradient(to_bottom,black_30%,transparent_92%)]"
+            aria-hidden="true"
+          >
+            {text.split("").map((char, i) => (
+              <span key={i} className="inline-block">
+                {char === " " ? "\u00A0" : char}
+              </span>
+            ))}
+          </span>
+          {/* Filled text layer revealed smoothly on scroll */}
+          <span
+            ref={textFillRef}
+            style={{
+              fontFamily:
+                "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            }}
+            className="absolute inset-0 block font-extrabold tracking-[-0.04em] leading-[0.9] text-[clamp(4.5rem,15vw,13.5rem)] whitespace-nowrap"
+            aria-hidden="true"
+          >
+            {text.split("").map((char, i) => (
+              <span
+                key={i}
+                className="inline-block cursor-default transition-all duration-300 ease-out bg-gradient-to-b from-slate-900 via-sky-600/50 to-[#f7f4ee]/0 dark:from-sky-400 dark:via-sky-300/55 dark:to-[#060a10]/0 hover:from-blue-600 hover:via-sky-500 hover:to-cyan-500 dark:hover:from-sky-300 dark:hover:via-cyan-300 dark:hover:to-blue-400 bg-clip-text text-transparent hover:-translate-y-1 [mask-image:linear-gradient(to_bottom,black_30%,transparent_92%)] [-webkit-mask-image:linear-gradient(to_bottom,black_30%,transparent_92%)]"
+              >
+                {char === " " ? "\u00A0" : char}
+              </span>
+            ))}
+          </span>
+        </div>
       </div>
     </div>
   );
