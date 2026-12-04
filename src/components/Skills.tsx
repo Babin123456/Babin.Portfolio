@@ -182,7 +182,7 @@ const Skills: React.FC = () => {
                         <button
                             key={filter}
                             onClick={() => setActiveFilter(filter)}
-                            className={`${filter === 'All' ? 'col-span-2 md:col-auto md:mx-0 w-auto mx-auto' : 'w-full md:w-auto'} text-center px-2 md:px-3 py-1.5 md:py-2 rounded-full font-semibold transition-all duration-300 text-xs md:text-xs md:whitespace-nowrap ${activeFilter === filter
+                            className={`${filter === 'All' ? 'col-span-2 md:col-auto md:mx-0 w-auto mx-auto' : filter === 'Tools' ? 'col-span-2 md:col-auto md:mx-0 w-1/2 md:w-auto mx-auto' : 'w-full md:w-auto'} text-center px-2 md:px-3 py-1.5 md:py-2 rounded-full font-semibold transition-all duration-300 text-xs md:text-xs md:whitespace-nowrap ${activeFilter === filter
                                 ? 'bg-blue-700 dark:bg-[#89D3BD] text-white dark:text-black shadow-[0_12px_40px_hsla(221,83%,48%,0.25)] dark:shadow-[0_12px_40px_hsla(180,100%,50%,0.25)] scale-105 font-black'
                                 : 'bg-muted/50 text-foreground hover:bg-muted border border-border/50 hover:border-primary/20 hover:shadow-[0_16px_50px_hsla(221,83%,48%,0.3)] dark:hover:shadow-[0_16px_50px_hsla(180,100%,50%,0.3)] active:shadow-[0_8px_25px_hsla(221,83%,48%,0.4)] dark:active:shadow-[0_8px_25px_hsla(180,100%,50%,0.4)]'
                                 }`}
