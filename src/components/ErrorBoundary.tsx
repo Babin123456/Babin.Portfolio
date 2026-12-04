@@ -83,7 +83,7 @@ class ErrorBoundary extends Component<Props, State> {
                             <Button
                                 variant="outline"
                                 onClick={this.handleGoHome}
-                                className="border-primary/50 hover:bg-primary/10"
+                                className="border-primary/50 hover:bg-primary/10 hover:text-foreground"
                             >
                                 <Home className="mr-2 h-4 w-4" />
                                 Go to Homepage
