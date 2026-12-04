@@ -349,33 +349,48 @@ const Projects = () => {
             onMouseLeave={handleMouseLeave}
           >
             {/* Left: 3D Stacked Sticker Deck */}
-            <div className="relative h-72 sm:h-80 md:h-96 w-full max-w-md mx-auto">
+            <div
+              className="relative h-72 sm:h-80 md:h-96 w-full max-w-md mx-auto"
+              style={{ perspective: "1200px" }}
+            >
               <AnimatePresence>
                 {projects.map((project, index) => {
                   const isActive = index === activeIndex;
                   const offset = (index - activeIndex + projects.length) % projects.length;
-                  const rotateDeg = isActive ? 0 : (index % 2 === 0 ? 1 : -1) * Math.min(offset * 3 + 2, 10);
+                  const rotateDeg = isActive ? 0 : (index % 2 === 0 ? 1 : -1) * Math.min(offset * 3.5 + 2, 12);
                   return (
                     <motion.div
                       key={project.title}
                       initial={false}
+                      drag={isActive ? "x" : false}
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.45}
+                      onDragEnd={(_, info) => {
+                        if (info.offset.x < -50 || info.velocity.x < -300) {
+                          setActiveIndex((prev) => (prev + 1) % projects.length);
+                        } else if (info.offset.x > 50 || info.velocity.x > 300) {
+                          setActiveIndex((prev) => (prev - 1 + projects.length) % projects.length);
+                        }
+                      }}
                       animate={{
                         opacity: isActive ? 1 : Math.max(0.35, 1 - offset * 0.2),
                         scale: isActive ? 1 : Math.max(0.84, 1 - offset * 0.05),
-                        x: isActive ? 0 : (index % 2 === 0 ? 1 : -1) * Math.min(offset * 8, 22),
-                        y: isActive ? 0 : offset * 7,
+                        x: isActive ? 0 : (index % 2 === 0 ? 1 : -1) * Math.min(offset * 10, 26),
+                        y: isActive ? 0 : offset * 8,
                         rotate: rotateDeg,
+                        rotateY: isActive ? 0 : (index % 2 === 0 ? -4 : 4),
                         zIndex: isActive ? 40 : projects.length + 2 - offset,
                       }}
-                      whileHover={isActive ? { scale: 1.02 } : undefined}
+                      whileHover={isActive ? { scale: 1.02, y: -4 } : undefined}
+                      whileDrag={{ scale: 1.03, rotate: 2, cursor: "grabbing" }}
                       whileTap={isActive ? { scale: 0.98 } : undefined}
                       transition={{
                         type: "spring",
-                        stiffness: 260,
-                        damping: 24,
-                        mass: 0.9,
+                        stiffness: 220,
+                        damping: 22,
+                        mass: 0.85,
                       }}
-                      className="absolute inset-0 origin-center rounded-3xl bg-[#F5EDE0]/90 dark:bg-white/5 backdrop-blur-xl border border-[#E8DFC8] dark:border-white/10 shadow-xl p-5 flex items-center justify-center cursor-pointer will-change-transform"
+                      className="absolute inset-0 origin-center rounded-3xl bg-[#F5EDE0]/90 dark:bg-white/5 backdrop-blur-xl border border-[#E8DFC8] dark:border-white/10 shadow-xl p-5 flex items-center justify-center cursor-grab active:cursor-grabbing will-change-transform touch-pan-y"
                       onClick={() => setActiveIndex((prev) => (prev + 1) % projects.length)}
                     >
                       {project.thumbnail ? (
