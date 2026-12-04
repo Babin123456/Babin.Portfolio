@@ -6,6 +6,7 @@ import { Zap } from "lucide-react";
 import AnimatedIcon from "./AnimatedIcon";
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
+import SkillSphereCloud from "./SkillSphereCloud";
 import {
     SiJavascript,
     SiHtml5,
@@ -62,13 +63,20 @@ const Skills: React.FC = () => {
             'XGBoost': { image: '/Skills_Images/XGBoost_logo.webp', alt: 'XGBoost' },
             'TensorFlow': { image: '/Skills_Images/TensorFlow_logo.webp', alt: 'TensorFlow' },
             'Amazon Web Services': { image: '/Skills_Images/AWS_logo.webp', alt: 'Amazon Web Services' },
-            'Microsoft Azure': { image: '/Skills_Images/Azure_logo.webp', alt: 'Microsoft Azure' },
             'Google Cloud': { image: '/Skills_Images/Google-Cloud_logo.webp', alt: 'Google Cloud' },
             'Docker': { image: '/Skills_Images/Docker_logo.webp', alt: 'Docker' },
-            'Linux': { image: '/Skills_Images/Linux_logo.webp', alt: 'Linux' },
+            'Ubuntu': { image: '/Skills_Images/Ubuntu_logo.webp', alt: 'Ubuntu' },
+            'Oracle VirtualBox': { image: '/Skills_Images/Oracle_VirtualBox_logo.webp', alt: 'Oracle VirtualBox' },
             'Vercel': { icon: SiVercel, color: '#000000' },
             'Netlify': { image: '/Skills_Images/Netlify_logo.webp', alt: 'Netlify' },
+            'Render': { image: '/Skills_Images/Render_logo.webp', alt: 'Render' },
             'Streamlit': { image: '/Skills_Images/Streamlit_logo.webp', alt: 'Streamlit' },
+            'Canva': { image: '/Skills_Images/Canva_logo.webp', alt: 'Canva' },
+            'LaTeX': { image: '/Skills_Images/LaTeX_logo.webp', alt: 'LaTeX' },
+            'Overleaf': { image: '/Skills_Images/Overleaf_logo.webp', alt: 'Overleaf' },
+            'Microsoft Word': { image: '/Skills_Images/Microsoft_Office_Word_logo.webp', alt: 'Microsoft Word' },
+            'Microsoft Excel': { image: '/Skills_Images/Microsoft_Office_Excel_logo.webp', alt: 'Microsoft Excel' },
+            'Microsoft PowerPoint': { image: '/Skills_Images/Microsoft_Office_PowerPoint_logo.webp', alt: 'Microsoft PowerPoint' },
             'Git': { icon: SiGit, color: '#F05032' },
             'GitHub': { icon: SiGithub, color: '#181717' },
             'Visual Studio Code': { image: "/Skills_Images/VS-Code_logo.webp", alt: 'Visual Studio Code' },
@@ -85,9 +93,13 @@ const Skills: React.FC = () => {
         }
 
         if ('image' in iconConfig) {
-            const imageClassName = skillName === 'XGBoost' || skillName === 'Netlify' || skillName === 'MySQL' || skillName === 'Java' || skillName === 'Python'
+            const imageClassName = skillName === 'XGBoost' || skillName === 'MySQL' || skillName === 'Java' || skillName === 'Python'
                 ? 'h-full w-full object-cover drop-shadow-sm'
-                : 'h-10 w-10 object-contain drop-shadow-sm';
+                : skillName === 'Render'
+                    ? 'h-14 w-14 object-contain drop-shadow-sm brightness-0 dark:brightness-100'
+                    : skillName === 'LaTeX'
+                        ? 'h-10 w-10 object-contain drop-shadow-sm dark:brightness-0 dark:invert'
+                        : 'h-10 w-10 object-contain drop-shadow-sm';
 
             return (
                 <img
@@ -120,8 +132,9 @@ const Skills: React.FC = () => {
         'Backend': ['Node.js', 'Flask', 'FastAPI'],
         'Database': ['MySQL', 'MongoDB', 'SQLite', 'Firebase'],
         'AI & ML': ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Plotly', 'Scikit-learn', 'XGBoost', 'TensorFlow'],
-        'Cloud & DevOps': ['Amazon Web Services', 'Microsoft Azure', 'Google Cloud', 'Docker', 'Linux'],
-        'Deployment': ['Vercel', 'Netlify', 'Streamlit'],
+        'Cloud & DevOps': ['Amazon Web Services', 'Google Cloud', 'Docker', 'Ubuntu', 'Oracle VirtualBox'],
+        'Deployment': ['Vercel', 'Netlify', 'Render', 'Streamlit'],
+        'Design & Docs': ['Canva', 'LaTeX', 'Overleaf', 'Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint'],
         'Tools': ['Git', 'GitHub', 'Visual Studio Code', 'Antigravity'],
     };
 
@@ -179,53 +192,67 @@ const Skills: React.FC = () => {
                     ))}
                 </div>
 
-                <motion.div
-                    key={activeFilter}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex flex-wrap justify-center gap-4 md:gap-6 max-w-5xl mx-auto"
-                >
-                    {filteredSkills.map((skill, index) => (
-                        <motion.div
-                            key={skill}
-                            initial={{ opacity: 0, scale: 0.5 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: index * 0.03, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                            whileHover={{
-                                scale: 1.1,
-                                y: -5,
-                                transition: { type: "spring", stiffness: 400, damping: 15 },
-                            }}
-                            className="relative group"
-                            onMouseEnter={() => setHoveredSkill(skill)}
-                            onMouseLeave={() => setHoveredSkill(null)}
-                        >
-                            <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#F5EDE0]/80 dark:bg-white/5 backdrop-blur-md border border-[#E8DFC8] dark:border-white/10 flex items-center justify-center transition-all duration-300 group-hover:border-blue-700/50 dark:group-hover:border-[#89D3BD]/50 group-hover:shadow-[0_10px_30px_rgba(29,78,216,0.2)] dark:group-hover:shadow-[0_10px_30px_rgba(137,211,189,0.2)] cursor-pointer overflow-hidden relative">
-                                <div
-                                    className={`transition-all duration-300 ${hoveredSkill === skill
-                                        ? 'opacity-0 scale-75'
-                                        : 'opacity-100 scale-100'
-                                        }`}
-                                >
-                                    {getSkillIcon(skill)}
-                                </div>
+                {activeFilter === 'All' ? (
+                    <motion.div
+                        key={activeFilter}
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="max-w-5xl mx-auto"
+                    >
+                        <SkillSphereCloud
+                            skills={filteredSkills}
+                            renderIcon={getSkillIcon}
+                        />
+                    </motion.div>
+                ) : (
+                    <motion.div
+                        key={activeFilter}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex flex-wrap justify-center gap-4 md:gap-6 max-w-5xl mx-auto"
+                    >
+                        {filteredSkills.map((skill, index) => (
+                            <motion.div
+                                key={skill}
+                                initial={{ opacity: 0, scale: 0.5 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ delay: index * 0.03, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                                whileHover={{
+                                    scale: 1.1,
+                                    y: -5,
+                                    transition: { type: "spring", stiffness: 400, damping: 15 },
+                                }}
+                                className="relative group"
+                                onMouseEnter={() => setHoveredSkill(skill)}
+                                onMouseLeave={() => setHoveredSkill(null)}
+                            >
+                                <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#F5EDE0]/80 dark:bg-white/5 backdrop-blur-md border border-[#E8DFC8] dark:border-white/10 flex items-center justify-center transition-all duration-300 group-hover:border-blue-700/50 dark:group-hover:border-[#89D3BD]/50 group-hover:shadow-[0_10px_30px_rgba(29,78,216,0.2)] dark:group-hover:shadow-[0_10px_30px_rgba(137,211,189,0.2)] cursor-pointer overflow-hidden relative">
+                                    <div
+                                        className={`transition-all duration-300 ${hoveredSkill === skill
+                                            ? 'opacity-0 scale-75'
+                                            : 'opacity-100 scale-100'
+                                            }`}
+                                    >
+                                        {getSkillIcon(skill)}
+                                    </div>
 
-                                <div
-                                    className={`absolute inset-0 flex items-center justify-center bg-blue-700/90 dark:bg-[#89D3BD]/90 rounded-2xl transition-all duration-300 ${hoveredSkill === skill
-                                        ? 'opacity-100 scale-100'
-                                        : 'opacity-0 scale-75'
-                                        }`}
-                                >
-                                    <span className="text-white dark:text-black text-[10px] md:text-xs font-extrabold text-center leading-tight px-1">
-                                        {skill}
-                                    </span>
+                                    <div
+                                        className={`absolute inset-0 flex items-center justify-center bg-blue-700/90 dark:bg-[#89D3BD]/90 rounded-2xl transition-all duration-300 ${hoveredSkill === skill
+                                            ? 'opacity-100 scale-100'
+                                            : 'opacity-0 scale-75'
+                                            }`}
+                                    >
+                                        <span className="text-white dark:text-black text-[10px] md:text-xs font-extrabold text-center leading-tight px-1">
+                                            {skill}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-
-                        </motion.div>
-                    ))}
-                </motion.div>
+                            </motion.div>
+                        ))}
+                    </motion.div>
+                )}
 
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
