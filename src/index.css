@@ -1895,3 +1895,11 @@ html[data-magicui-theme-vt="active"] *::after {
 .dark .text-fill-glow {
   filter: drop-shadow(0 0 16px rgba(137, 211, 189, 0.4)) drop-shadow(0 0 30px rgba(34, 211, 238, 0.25));
 }
+
+/* Prevent all images across the portfolio from being dragged */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
