@@ -21,20 +21,20 @@ type FilterType = 'All' | 'Awards' | 'Open Source Programs' | 'Technical Courses
 
 const awardCategories = ["Awards & Recognitions"];
 const openSourceCategories = [
-    "GirlScript Summer of Code (GSSoC) Badges",
-    "GirlScript Summer of Code (GSSoC) Certificates",
-    "EduLinkUp Summer of Code (ELUSoC) Badges",
-    "EduLinkUp Summer of Code (ELUSoC) Certificates",
-    "Nexus Spring of Code (NSoC) Badges",
-    "Nexus Spring of Code (NSoC) Certificates",
-    "Elite Coders Summer of Code (ECSoC) Badges",
-    "Elite Coders Summer of Code (ECSoC) Certificates",
-    "Hacktoberfest 2026 Badges",
+    "GirlScript Summer of Code (GSSoC) Badge(s)",
+    "GirlScript Summer of Code (GSSoC) Certificate(s)",
+    "EduLinkUp Summer of Code (ELUSoC) Badge(s)",
+    "EduLinkUp Summer of Code (ELUSoC) Certificate(s)",
+    "Nexus Spring of Code (NSoC) Badge(s)",
+    "Nexus Spring of Code (NSoC) Certificate(s)",
+    "Elite Coders Summer of Code (ECSoC) Badge(s)",
+    "Elite Coders Summer of Code (ECSoC) Certificate(s)",
+    "Hacktoberfest 2026 Badge(s)",
 ];
 const technicalCourseCategories = ["AWS", "CISCO", "Cognitive Class", "GeeksforGeeks", "Google", "GTech Learn", "HackerRank", "HCL Guvi", "HP Life", "IBM", "Infosys Springboard", "Microsoft", "Microsoft Certifications", "Pantech e Learning", "Qualcomm", "Saylor Academy", "Scaler", "SimpliLearn", "Skill Nation", "Udemy", "ETS", "Oracle", "FutureSkillsPrime"];
 const bootcampCategories = ["Events & Hackathons", "Hack2Skill", "Kaggle", "LU", "MyBharat", "myGov", "Skill India", "Unstop"];
-const internshipCategories = ["Codec Technologies", "Infosys Springboard Internships", "Oasis Infobyte", "TCG CREST", "The Developers Arena"];
-const badgeCategories = ["AWS Badges", "CISCO Badges", "GFG Badges", "Google Badges", "Hacktoberfest 2026 Badges", "Holopin Badges", "HP Life Badges", "IndiaAI Badges", "LeetCode Badges", "Microsoft Badges", "Qualcomm Badges", "Unstop Badges", "Oracle Badges", "IBM Badges", "Agents League Badges"];
+const internshipCategories = ["Codec Technologies Internship", "Infosys Springboard Internship", "Oasis Infobyte Internship", "TCG CREST Internship", "The Developers Arena Internship"];
+const badgeCategories = ["AWS Badge(s)", "CISCO Badge(s)", "GFG Badge(s)", "Google Badge(s)",  "Holopin Badge(s)", "HP Life Badge(s)", "IndiaAI Badge(s)", "LeetCode Badge(s)", "Microsoft Badge(s)", "Qualcomm Badge(s)", "Unstop Badge(s)", "Oracle Badge(s)", "IBM Badge(s)", "Agents League Badge(s)"];
 
 const Achievements = () => {
     const { ref, inView } = useInView({
