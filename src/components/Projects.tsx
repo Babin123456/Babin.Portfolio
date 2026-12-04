@@ -1,13 +1,8 @@
 import { useInView } from "react-intersection-observer";
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import StudyBackground from "./StudyBackground";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 // Lightweight lazy image component to avoid loading large thumbnails until needed
 const LazyImage = ({ src, alt, className, forceLoad }: { src: string; alt: string; className?: string; forceLoad?: boolean }) => {
@@ -110,7 +105,17 @@ const Projects = () => {
   }, []);
 
   // Pause auto-scroll on user interaction
-  const handleMouseEnter = useCallback(() => setIsHovered(true), []);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleMouseEnter = () => setIsHovered(true);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % 7);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, [isHovered]);
   const handleMouseLeave = useCallback(() => setIsHovered(false), []);
 
   const getBadgeClasses = (tech: string) => {
@@ -339,128 +344,174 @@ const Projects = () => {
           </motion.div>
 
           <div
-            ref={carouselRef}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-5xl mx-auto"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              plugins={carouselInView ? plugins : []}
-              className="w-full"
-            >
-              <CarouselContent>
-                {projects.map((project, index) => (
-                    <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                      <div className="p-2 h-full">
-                        <Card tabIndex={0} className="relative h-full overflow-hidden border border-white/20 dark:border-white/10 shadow-card hover:shadow-glow transition-all duration-300 group flex flex-col bg-white/30 dark:bg-white/5 backdrop-blur-md hover:border-primary/30 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-[#89D3BD] focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                          <div className="absolute inset-0 rounded-lg bg-violet-200/10 opacity-0 group-hover:opacity-100 dark:group-hover:opacity-0 transition-opacity duration-300 pointer-events-none" />
-                          {project.thumbnail ? (
-                            <div className="h-40 flex items-center justify-center bg-[#F5EDE0]/80 dark:bg-white/5 backdrop-blur-md p-3 overflow-hidden rounded-xl border border-[#E8DFC8] dark:border-white/10 shadow-sm">
-                              <LazyImage
-                                src={project.thumbnail}
-                                alt={`${project.title} thumbnail`}
-                                className="w-full h-full rounded transform transition-transform duration-300 ease-out group-hover:scale-105"
-                              />
-                            </div>
-                          ) : (
-                            <div className="h-40 flex items-center justify-center bg-[#F5EDE0]/80 dark:bg-white/5 backdrop-blur-md p-3 overflow-hidden rounded-xl border border-[#E8DFC8] dark:border-white/10 shadow-sm">
-                              <span className="text-foreground font-bold text-lg group-hover:text-blue-700 dark:group-hover:text-[#89D3BD] group-focus:text-blue-700 dark:group-focus:text-[#89D3BD] transition-colors duration-300">{project.title}</span>
-                            </div>
-                          )}
-                          <div className="w-full border-t-2 border-muted/30" />
-                          <div className="p-4 flex flex-col flex-grow">
-                            <div className="space-y-3 flex-grow">
-                              <h3 className="text-base font-bold text-foreground group-hover:text-blue-700 dark:group-hover:text-[#89D3BD] group-focus:text-blue-700 dark:group-focus:text-[#89D3BD] transition-colors duration-300">
-                                {project.title}
-                              </h3>
-                              <p className="text-xs text-muted-foreground leading-relaxed">
-                                {project.description}
-                              </p>
-                              <div className="flex flex-wrap gap-1">
-                                {project.tech.map((tech, techIndex) => (
-                                  <span
-                                    key={techIndex}
-                                    className={`${getBadgeClasses(tech)} px-2 py-0.5 text-xs rounded-full border transition-all duration-300 ease-in-out`}
-                                  >
-                                    {tech}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                            <div className="flex gap-2 items-center mt-auto pt-3">
-                              {project.githubPrivate || !project.github ? (
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  className="flex-1 h-8 text-[11px] opacity-60 cursor-not-allowed bg-blue-100/60 dark:bg-white/10 text-blue-900 dark:text-white/70 border border-blue-200 dark:border-white/15 font-semibold"
-                                  disabled
-                                  title="Repository is private"
-                                >
-                                  <Github className="mr-1 h-3 w-3 shrink-0" />
-                                  GitHub (Private)
-                                </Button>
-                              ) : (
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  className="flex-1 h-8 text-xs border-2 border-blue-700 dark:border-[#89D3BD] text-blue-700 dark:text-[#89D3BD] bg-transparent hover:bg-blue-700 dark:hover:bg-[#89D3BD] hover:text-white dark:hover:text-black font-black transform transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_12px_30px_rgba(29,78,216,0.42)] focus-visible:shadow-[0_12px_30px_rgba(29,78,216,0.42)] dark:hover:shadow-[0_10px_20px_rgba(6,182,212,0.32)] active:scale-95"
-                                  asChild
-                                >
-                                  <a
-                                    href={project.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    <Github className="mr-1 h-3 w-3" />
-                                    Code
-                                  </a>
-                                </Button>
-                              )}
-                              {project.demo ? (
-                                <Button
-                                  size="sm"
-                                  className="flex-1 h-8 text-xs bg-blue-700 dark:bg-[#89D3BD] text-white dark:text-black font-black hover:opacity-90 transform transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_10px_20px_rgba(29,78,216,0.3)] dark:hover:shadow-[0_10px_20px_rgba(137,211,189,0.3)] active:scale-95"
-                                  asChild
-                                >
-                                  <a
-                                    href={project.demo}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    <ExternalLink className="mr-1 h-3 w-3" />
-                                    Demo
-                                  </a>
-                                </Button>
-                              ) : (
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  className="flex-1 h-8 text-xs opacity-60 cursor-not-allowed bg-blue-100 dark:bg-white/10 text-blue-900 dark:text-white/70 border border-blue-200 dark:border-white/15"
-                                  disabled
-                                >
-                                  <ExternalLink className="mr-1 h-3 w-3" />
-                                  Demo
-                                </Button>
-                              )}
-                            </div>
-                          </div>
-                        </Card>
-                      </div>
-                    </CarouselItem>
-                  ))}
-              </CarouselContent>
-              <CarouselPrevious className="hidden md:flex border-blue-700 dark:border-[#89D3BD] text-blue-700 dark:text-[#89D3BD] bg-transparent hover:bg-blue-700 dark:hover:bg-[#89D3BD] hover:text-white dark:hover:text-black hover:shadow-[0_12px_30px_rgba(29,78,216,0.42)] focus-visible:shadow-[0_12px_30px_rgba(29,78,216,0.42)] dark:hover:shadow-[0_10px_20px_rgba(6,182,212,0.32)]" />
-              <CarouselNext className="hidden md:flex border-blue-700 dark:border-[#89D3BD] text-blue-700 dark:text-[#89D3BD] bg-transparent hover:bg-blue-700 dark:hover:bg-[#89D3BD] hover:text-white dark:hover:text-black hover:shadow-[0_12px_30px_rgba(29,78,216,0.42)] focus-visible:shadow-[0_12px_30px_rgba(29,78,216,0.42)] dark:hover:shadow-[0_10px_20px_rgba(6,182,212,0.32)]" />
-            </Carousel>
-          </div>
+            {/* Left: 3D Stacked Sticker Deck */}
+            <div className="relative h-72 sm:h-80 md:h-96 w-full max-w-md mx-auto">
+              <AnimatePresence>
+                {projects.map((project, index) => {
+                  const isActive = index === activeIndex;
+                  const offset = (index - activeIndex + projects.length) % projects.length;
+                  const rotateDeg = isActive ? 0 : (index % 2 === 0 ? 1 : -1) * Math.min(offset * 3 + 2, 10);
+                  return (
+                    <motion.div
+                      key={project.title}
+                      initial={false}
+                      animate={{
+                        opacity: isActive ? 1 : Math.max(0.35, 1 - offset * 0.2),
+                        scale: isActive ? 1 : Math.max(0.84, 1 - offset * 0.05),
+                        x: isActive ? 0 : (index % 2 === 0 ? 1 : -1) * Math.min(offset * 8, 22),
+                        y: isActive ? 0 : offset * 7,
+                        rotate: rotateDeg,
+                        zIndex: isActive ? 40 : projects.length + 2 - offset,
+                      }}
+                      whileHover={isActive ? { scale: 1.02 } : undefined}
+                      whileTap={isActive ? { scale: 0.98 } : undefined}
+                      transition={{
+                        type: "spring",
+                        stiffness: 260,
+                        damping: 24,
+                        mass: 0.9,
+                      }}
+                      className="absolute inset-0 origin-center rounded-3xl bg-[#F5EDE0]/90 dark:bg-white/5 backdrop-blur-xl border border-[#E8DFC8] dark:border-white/10 shadow-xl p-5 flex items-center justify-center cursor-pointer will-change-transform"
+                      onClick={() => setActiveIndex((prev) => (prev + 1) % projects.length)}
+                    >
+                      {project.thumbnail ? (
+                        <img
+                          src={encodeURI(project.thumbnail)}
+                          alt={project.title}
+                          className="w-full h-full object-contain drop-shadow-md"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="text-xl font-bold text-foreground">{project.title}</span>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
 
-          <div className="md:hidden flex items-center justify-center gap-2 mt-4 text-muted-foreground select-none">
-            <Hand className="w-4 h-4 text-blue-700 dark:text-[#89D3BD] -rotate-12" />
-            <span className="text-sm font-medium">Swipe to explore more projects</span>
-            <ChevronsLeftRight className="w-4 h-4 text-blue-700 dark:text-[#89D3BD] animate-pulse" />
+            {/* Right: Animated Project Details */}
+            <div className="flex flex-col justify-between space-y-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeIndex}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  className="space-y-4"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-[#89D3BD]">
+                      {projects[activeIndex].title}
+                    </h3>
+                    <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-blue-700/10 dark:bg-[#89D3BD]/15 text-blue-700 dark:text-[#89D3BD]">
+                      {String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {projects[activeIndex].description.split(" ").map((word, idx) => (
+                      <motion.span
+                        key={idx}
+                        initial={{ filter: "blur(8px)", opacity: 0, y: 4 }}
+                        animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.2,
+                          ease: "easeInOut",
+                          delay: 0.015 * idx,
+                        }}
+                        className="inline-block"
+                      >
+                        {word}&nbsp;
+                      </motion.span>
+                    ))}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {projects[activeIndex].tech.map((t) => (
+                      <Badge
+                        key={t}
+                        variant="secondary"
+                        className="text-[11px] font-semibold bg-blue-700/10 dark:bg-[#89D3BD]/15 border border-blue-700/20 dark:border-[#89D3BD]/25 text-blue-700 dark:text-[#89D3BD]"
+                      >
+                        {t}
+                      </Badge>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    {projects[activeIndex].demo && (
+                      <Button
+                        asChild
+                        size="sm"
+                        className="bg-blue-700 dark:bg-[#89D3BD] text-white dark:text-black font-bold hover:opacity-90"
+                      >
+                        <a href={projects[activeIndex].demo} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="mr-1.5 h-4 w-4" />
+                          Live Demo
+                        </a>
+                      </Button>
+                    )}
+                    {projects[activeIndex].github && (
+                      <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="border-blue-700/40 dark:border-[#89D3BD]/40 text-blue-700 dark:text-[#89D3BD] hover:bg-blue-700/10 dark:hover:bg-[#89D3BD]/10 hover:text-blue-700 dark:hover:text-[#89D3BD]"
+                      >
+                        <a href={projects[activeIndex].github} target="_blank" rel="noopener noreferrer">
+                          <Github className="mr-1.5 h-4 w-4" />
+                          GitHub
+                        </a>
+                      </Button>
+                    )}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Controls & Quick Project Pills */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-border/40">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((prev) => (prev - 1 + projects.length) % projects.length)}
+                    aria-label="Previous project"
+                    className="h-9 w-9 rounded-full bg-[#F5EDE0]/80 dark:bg-white/5 border border-[#E8DFC8] dark:border-white/10 flex items-center justify-center text-foreground hover:border-blue-700/50 dark:hover:border-[#89D3BD]/50 transition-colors"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((prev) => (prev + 1) % projects.length)}
+                    aria-label="Next project"
+                    className="h-9 w-9 rounded-full bg-[#F5EDE0]/80 dark:bg-white/5 border border-[#E8DFC8] dark:border-white/10 flex items-center justify-center text-foreground hover:border-blue-700/50 dark:hover:border-[#89D3BD]/50 transition-colors"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {projects.map((proj, idx) => (
+                    <button
+                      key={proj.title}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Select ${proj.title}`}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        idx === activeIndex
+                          ? "w-6 bg-blue-700 dark:bg-[#89D3BD]"
+                          : "w-2 bg-blue-700/25 dark:bg-[#89D3BD]/25 hover:bg-blue-700/50 dark:hover:bg-[#89D3BD]/50"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
