@@ -168,7 +168,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Agents League Badges",
+        "category": "Agents League Badge(s)",
         "items": [
             {
                 "title": "Agents League Creative Apps",
@@ -177,7 +177,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "GirlScript Summer of Code (GSSoC) Badges",
+        "category": "GirlScript Summer of Code (GSSoC) Badge(s)",
         "items": [
             {
                 "title": "AI",
@@ -286,7 +286,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "GirlScript Summer of Code (GSSoC) Certificates",
+        "category": "GirlScript Summer of Code (GSSoC) Certificate(s)",
         "items": [
             {
                 "title": "GirlScript Summer of Code (GSSoC) Certificate",
@@ -295,7 +295,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "EduLinkUp Summer of Code (ELUSoC) Badges",
+        "category": "EduLinkUp Summer of Code (ELUSoC) Badge(s)",
         "items": [
             {
                 "title": "Diamond Architect",
@@ -332,7 +332,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "EduLinkUp Summer of Code (ELUSoC) Certificates",
+        "category": "EduLinkUp Summer of Code (ELUSoC) Certificate(s)",
         "items": [
             {
                 "title": "ELUSOC 2026 Certificate - Babin Bid",
@@ -345,7 +345,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Nexus Spring of Code (NSoC) Badges",
+        "category": "Nexus Spring of Code (NSoC) Badge(s)",
         "items": [
             {
                 "title": "NSOC 1st",
@@ -358,7 +358,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Nexus Spring of Code (NSoC) Certificates",
+        "category": "Nexus Spring of Code (NSoC) Certificate(s)",
         "items": [
             {
                 "title": "Nexus Spring of Code (NSoC) Certificate 2026",
@@ -367,7 +367,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Elite Coders Summer of Code (ECSoC) Badges",
+        "category": "Elite Coders Summer of Code (ECSoC) Badge(s)",
         "items": [
             {
                 "title": "Beginner",
@@ -396,7 +396,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Elite Coders Summer of Code (ECSoC) Certificates",
+        "category": "Elite Coders Summer of Code (ECSoC) Certificate(s)",
         "items": [
             {
                 "title": "Elite Coders Summer of Code (ECSoC) Certificate",
@@ -405,7 +405,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Hacktoberfest 2026 Badges",
+        "category": "Hacktoberfest 2026 Badge(s)",
         "items": [
             {
                 "title": "Hacktoberfest 2026 Challenge Completion Badge",
@@ -482,7 +482,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "AWS Badges",
+        "category": "AWS Badge(s)",
         "items": [
             {
                 "title": "AWS Academy Graduate - Cloud Architecting Training Badge",
@@ -600,7 +600,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "CISCO Badges",
+        "category": "CISCO Badge(s)",
         "items": [
             {
                 "title": "Python Essentials 1 Badge",
@@ -669,7 +669,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "GFG Badges",
+        "category": "GFG Badge(s)",
         "items": [
             {
                 "title": "Building AI-Powered Search with MongoDB Vector Search",
@@ -743,15 +743,11 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Google Badges",
+        "category": "Google Badge(s)",
         "items": [
             {
                 "title": "AI Agent Home Run Mlb Events",
                 "file": "/Achievements/Google/Badges/ai-agent-home-run-mlb-events.webp"
-            },
-            {
-                "title": "Cloud Run",
-                "file": "/Achievements/Google/Badges/Cloud_Run_Badge.webp"
             },
             {
                 "title": "Gemini Certified Student",
@@ -937,7 +933,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Holopin Badges",
+        "category": "Holopin Badge(s)",
         "items": [
             {
                 "title": "Early Bird Pegasaurus",
@@ -954,7 +950,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "HP Life Badges",
+        "category": "HP Life Badge(s)",
         "items": [
             {
                 "title": "HP LIFE Ambassador",
@@ -988,7 +984,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "IBM Badges",
+        "category": "IBM Badge(s)",
         "items": [
             {
                 "title": "AI Enabled Applications for Customer Service",
@@ -1030,7 +1026,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "IndiaAI Badges",
+        "category": "IndiaAI Badge(s)",
         "items": [
             {
                 "title": "AI Impact Pledge Badge",
@@ -1180,7 +1176,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Codec Technologies",
+        "category": "Codec Technologies Internship",
         "items": [
             {
                 "title": "Internship Certificate",
@@ -1189,7 +1185,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Infosys Springboard Internships",
+        "category": "Infosys Springboard Internship",
         "items": [
             {
                 "title": "Internship 6.0 ImpactSense Earthquake Impact Prediction",
@@ -1198,7 +1194,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Oasis Infobyte",
+        "category": "Oasis Infobyte Internship",
         "items": [
             {
                 "title": "Babin Bid Appreciation Certificate",
@@ -1211,7 +1207,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "The Developers Arena",
+        "category": "The Developers Arena Internship",
         "items": [
             {
                 "title": "Babin Bid Internship Certificate",
@@ -1220,7 +1216,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "TCG CREST",
+        "category": "TCG CREST Internship",
         "items": [
             {
                 "title": "TCG CREST Project Work Certificate - CQuERE",
@@ -1238,7 +1234,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "LeetCode Badges",
+        "category": "LeetCode Badge(s)",
         "items": [
             {
                 "title": "50 Days",
@@ -1444,7 +1440,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Microsoft Badges",
+        "category": "Microsoft Badge(s)",
         "items": [
             {
                 "title": "AI Skills Fest 2026",
@@ -1865,7 +1861,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Oracle Badges",
+        "category": "Oracle Badge(s)",
         "items": [
             {
                 "title": "Agentic AI Certified Foundations Associate Badge",
@@ -1900,7 +1896,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Qualcomm Badges",
+        "category": "Qualcomm Badge(s)",
         "items": [
             {
                 "title": "AI Upskilling Certificate Technical Foundations",
@@ -2052,7 +2048,7 @@ export const achievementsData: AchievementCategory[] = [
         ]
     },
     {
-        "category": "Unstop Badges",
+        "category": "Unstop Badge(s)",
         "items": [
             {
                 "title": "Unstop 100 Days Streak",
