@@ -291,6 +291,22 @@ export const achievementsData: AchievementCategory[] = [
             {
                 "title": "GirlScript Summer of Code (GSSoC) Certificate",
                 "file": "/Achievements/Open Source Programs/Certificates/GSSoC_2026/gssoc-certificate-babin_bid.webp"
+            },
+            {
+                "title": "GSSoC 2026 Top 50 Contributor Recognition (Rank #5)",
+                "file": "/Achievements/Open Source Programs/Certificates/GSSoC_2026/gssoc-2026-contributor-top50-certificate.webp"
+            },
+            {
+                "title": "GSSoC 2026 Top 50 Contributor Letter of Recognition (Rank #5)",
+                "file": "/Achievements/Open Source Programs/Certificates/GSSoC_2026/gssoc-2026-contributor-lor.webp"
+            },
+            {
+                "title": "GSSoC 2026 Top 50 AI Track Certificate (Rank #38)",
+                "file": "/Achievements/Open Source Programs/Certificates/GSSoC_2026/gssoc-2026-ai-track-top50-certificate.webp"
+            },
+            {
+                "title": "GSSoC 2026 Top 50 AI Track Letter of Recognition (Rank #38)",
+                "file": "/Achievements/Open Source Programs/Certificates/GSSoC_2026/gssoc-2026-ai-track-lor.webp"
             }
         ]
     },
