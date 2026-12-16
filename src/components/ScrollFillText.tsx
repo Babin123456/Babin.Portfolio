@@ -53,13 +53,13 @@ const ScrollFillText: React.FC<ScrollFillTextProps> = ({
     mm.add("(max-width: 767px)", () => {
       ScrollTrigger.create({
         trigger: containerRef.current,
-        start: "top 96%",
-        end: "top 83%",
-        scrub: 0.3,
+        start: "top 98%",
+        end: "top 75%",
+        scrub: 0.7,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
-          const inset = p >= 0.94 ? 0 : Math.max(0, (1 - p) * 100);
+          const inset = p >= 0.9 ? 0 : Math.max(0, (1 - p) * 100);
           setClip(inset);
         },
       });
@@ -70,12 +70,12 @@ const ScrollFillText: React.FC<ScrollFillTextProps> = ({
       ScrollTrigger.create({
         trigger: containerRef.current,
         start: "top 95%",
-        end: "top 78%",
-        scrub: 0.3,
+        end: "top 65%",
+        scrub: 0.4,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
-          const inset = p >= 0.94 ? 0 : Math.max(0, (1 - p) * 100);
+          const inset = p >= 0.9 ? 0 : Math.max(0, (1 - p) * 100);
           setClip(inset);
         },
       });
@@ -87,7 +87,7 @@ const ScrollFillText: React.FC<ScrollFillTextProps> = ({
       const scrollY = window.scrollY || document.documentElement.scrollTop;
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
-      if (maxScroll > 0 && maxScroll - scrollY <= 60) {
+      if (maxScroll > 0 && maxScroll - scrollY <= 10) {
         setClip(0);
       }
     };
@@ -137,6 +137,7 @@ const ScrollFillText: React.FC<ScrollFillTextProps> = ({
     if (containerRef.current) {
       resizeObserver.observe(containerRef.current);
     }
+    resizeObserver.observe(document.body);
 
     return () => {
       clearTimeout(timer);
